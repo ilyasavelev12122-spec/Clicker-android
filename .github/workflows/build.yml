@@ -10,18 +10,22 @@ jobs:
       
       - name: Install TONC
         run: |
-          # Скачиваем и распаковываем библиотеку tonc
+          export DEVKITARM=/opt/devkitpro/devkitARM
+          export DEVKITPRO=/opt/devkitpro
+          export PATH=$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH
+          
           wget https://github.com/devkitPro/libtonc/archive/refs/heads/master.zip
           unzip master.zip
           cd libtonc-master
           make -j4
-          sudo make install
+          make install
           
-      - name: Build
+      - name: Build Game
         run: |
           export DEVKITARM=/opt/devkitpro/devkitARM
           export DEVKITPRO=/opt/devkitpro
           export LIBTONC=/opt/devkitpro/libtonc
+          export PATH=$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH
           make
           
       - uses: actions/upload-artifact@v4
