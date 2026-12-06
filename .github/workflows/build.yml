@@ -7,8 +7,23 @@ jobs:
     container: devkitpro/devkitarm:latest
     steps:
       - uses: actions/checkout@v4
+      
+      - name: Install TONC
+        run: |
+          # Скачиваем и распаковываем библиотеку tonc
+          wget https://github.com/devkitPro/libtonc/archive/refs/heads/master.zip
+          unzip master.zip
+          cd libtonc-master
+          make -j4
+          sudo make install
+          
       - name: Build
-        run: make
+        run: |
+          export DEVKITARM=/opt/devkitpro/devkitARM
+          export DEVKITPRO=/opt/devkitpro
+          export LIBTONC=/opt/devkitpro/libtonc
+          make
+          
       - uses: actions/upload-artifact@v4
         with:
           name: GBA-ROM
