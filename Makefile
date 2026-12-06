@@ -1,15 +1,11 @@
-# Makefile для GBA (исправленный)
+# Makefile для GBA (Обход бага со specs)
 TARGET := gba-clicker
 BUILD := build
 SOURCES := .
 
-include $(DEVKITARM)/gba_rules
-
-# Указываем точный путь к файлу спецификации
-SPECS := $(DEVKITARM)/gba.specs
-
 CFLAGS := -g -Wall -O2 -mthumb -mthumb-interwork -ffunction-sections -fdata-sections
-LDFLAGS := -specs=$(SPECS) -Wl,--gc-sections
+# Убрали -specs, оставили только базовые флаги
+LDFLAGS := -Wl,--gc-sections
 
 LIBS := -ltonc
 LIBDIRS := $(LIBTONC)
@@ -34,6 +30,7 @@ $(OUTPUT).gba : $(OUTPUT).elf
 	@gbafix $@
 
 $(OUTPUT).elf : $(OFILES)
+	@$(CC) $(LDFLAGS) -o $@ $(OFILES) $(LIBS)
 
 %.o : %.cpp
 	@echo $(notdir $<)
