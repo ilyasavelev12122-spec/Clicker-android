@@ -1,4 +1,4 @@
-# Makefile для GBA (упрощенный)
+# Makefile для GBA
 TARGET := gba-clicker
 BUILD := build
 SOURCES := .
@@ -21,7 +21,10 @@ export OFILES := $(OFILES_SRC)
 export INCLUDE := $(foreach dir,$(SOURCES),-I$(CURDIR)/$(dir)) \
                   $(foreach dir,$(LIBDIRS),-I$(dir)/include)
 
-all: $(OUTPUT).gba
+all: $(BUILD) $(OUTPUT).gba
+
+$(BUILD):
+	@mkdir -p $@
 
 $(OUTPUT).gba : $(OUTPUT).elf
 	@$(OBJCOPY) -O binary $< $@
@@ -36,4 +39,4 @@ $(OUTPUT).elf : $(OFILES)
 -include $(DEPSDIR)/*.d
 
 clean:
-	@rm -fr $(OFILES) $(OUTPUT).elf $(OUTPUT).gba
+	@rm -fr $(BUILD) $(OFILES) $(OUTPUT).elf $(OUTPUT).gba
