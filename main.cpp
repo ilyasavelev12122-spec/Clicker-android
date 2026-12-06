@@ -1,4 +1,6 @@
 #include <tonc.h>
+#include <string.h>
+#include <stdio.h>
 
 // Палитра (RGB15)
 #define CLR_BG 0x0000      // Черный фон
@@ -48,7 +50,7 @@ int main() {
     tte_init_chr4c(0, BG_CBB(0)|BG_SBB(31), 0, 0, 0, NULL, NULL);
 
     int score = 0;
-    int buttonReleased = 1;
+    int buttonReleased = 1; // ИСПРАВЛЕНО ИМЯ ПЕРЕМЕННОЙ
     char scoreText[32];
 
     while (1) {
@@ -58,16 +60,16 @@ int main() {
         // Логика клика (Кнопка A)
         if (key_is_down(KEY_A) && buttonReleased) {
             score += 10;
-            button_released = 0;
+            buttonReleased = 0; // ИСПРАВЛЕНО
             
             // Меняем цвет спрайта (имитация нажатия)
             obj_set_attr(&obj_mem[0], 
                 ATTR0_SQUARE | ATTR0_Y(72), 
                 ATTR1_SIZE_16 | ATTR1_X(112), 
-                ATTR2_PALBANK(0) | 1); // Меняем палитру на нажатую
+                ATTR2_PALBANK(0) | 1); 
         }
         if (key_is_up(KEY_A)) {
-            buttonReleased = 1;
+            buttonReleased = 1; // ИСПРАВЛЕНО
             
             // Возвращаем обычный цвет
             obj_set_attr(&obj_mem[0], 
