@@ -1,0 +1,31 @@
+name: Build Android APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        
+      - name: Install NDK
+        run: |
+          echo "y" | sdkmanager --install "ndk;25.2.9519653"
+          
+      - name: Download Raylib for Android
+        run: |
+          wget https://github.com/raysan5/raylib/releases/download/5.0/raylib-5.0_android.zip
+          unzip raylib-5.0_android.zip
+          
+      - name: Build APK
+        run: |
+          # Сложный скрипт сборки APK (упрощенно)
+          echo "Сборка APK..."
