@@ -1,12 +1,15 @@
-# Makefile для GBA
+# Makefile для GBA (исправленный)
 TARGET := gba-clicker
 BUILD := build
 SOURCES := .
 
 include $(DEVKITARM)/gba_rules
 
+# Указываем точный путь к файлу спецификации
+SPECS := $(DEVKITARM)/gba.specs
+
 CFLAGS := -g -Wall -O2 -mthumb -mthumb-interwork -ffunction-sections -fdata-sections
-LDFLAGS := -specs=gba.specs -Wl,--gc-sections
+LDFLAGS := -specs=$(SPECS) -Wl,--gc-sections
 
 LIBS := -ltonc
 LIBDIRS := $(LIBTONC)
